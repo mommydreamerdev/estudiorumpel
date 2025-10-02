@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cliente Nota 10</title>
+  <link rel="icon" type="image/png" href="imagens/chamariz.png">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #1b1b1b;
+    }
+
+    /* Container principal */
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 1200px;
+      align-items: center;
+      justify-content: center;
+      gap: 4rem;
+      margin: 0 auto;
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+    
+    /* Lado esquerdo */
+    .left {
+      flex: 1 1 350px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .image-container {
+      position: relative;
+      width: 350px;
+      height: 350px;
+      margin-bottom: 2rem;
+    }
+
+    .glow-ball {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 0, 128, 0.4);
+      border-radius: 50%;
+      filter: blur(40px);
+      animation: pulseBall 1s infinite;
+      z-index: 1;
+    }
+
+    @keyframes pulseBall {
+      0% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.1); opacity: 0.3; }
+      100% { transform: scale(1); opacity: 0.6; }
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .descricao {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #ffffff;
+      max-width: 400px;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      z-index: 3;
+      position: relative;
+    }
+
+    .whatsapp-btn {
+      padding: 1.8rem 8.5rem;
+      font-size: 1.4rem;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: background 0.3s;
+      animation: pulseSync 1s infinite;
+      z-index: 3;
+      position: relative;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .whatsapp-btn:hover {
+      background: #1da851;
+    }
+
+    @keyframes pulseSync {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+      70% { transform: scale(1.05); box-shadow: 0 0 30px 15px rgba(37, 211, 102, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* Benefícios */
+    .right {
+      flex: 1 1 350px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      padding: 1rem;
+    }
+
+    .beneficio {
+      background: rgb(15, 15, 15);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(212, 3, 150, 0.1);
+      color: #1da851;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1; /* mantém sempre quadrado */
+      min-width: 250px;    /* largura mínima */
+      min-height: 250px;   /* altura mínima */
+      overflow: hidden;
+    }
+
+    .beneficio-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* Número com anel rosa */
+    .beneficio-number {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: #ff4da6;
+      font-weight: bold;
+      font-size: 1rem;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 2px solid #ff4da6;
+      background: transparent;
+    }
+
+    .beneficio-content h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .beneficio-content p {
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    /* Seção inferior */
+    .bottom-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      background: #252525;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      width: 100%;
+      margin-bottom: 3rem;
+    }
+
+    /* Blocos só com espaço para imagem */
+    .bottom-block {
+      background: rgb(30, 30, 30);
+      border-radius: 12px;
+      width: 100%;
+      padding-top: 100%;
+      position: relative;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .bottom-block img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    /* Classes de ajuste de enquadramento */
+    .focus-center { object-position: center; }
+    .focus-top { object-position: top; }
+    .focus-bottom { object-position: bottom; }
+    .focus-left { object-position: left; }
+    .focus-right { object-position: right; }
+    .focus-custom { object-position: 50% 70%; }
+
+    /* Botão extra da parte de baixo */
+    .bottom-section .whatsapp-btn {
+      padding: 2.2rem 10rem; /* maior altura e largura */
+      font-size: 1.6rem;
+      border-radius: 12px;
+    }
+
+    /* Responsivo */
+    @media (max-width: 1024px) {
+      .container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .right {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .right {
+        grid-template-columns: 1fr !important;
+      }
+      .beneficio {
+        max-width: 350px;
+        margin: 0 auto;
+      }
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+      .bottom-section .whatsapp-btn {
+        padding: 1.8rem 5rem;
+        font-size: 1.4rem;
+      }
+    }
+
+    /* QR Code */
+    .qr-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      z-index: 999;
+    }
+
+    .qr-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: opacity 0.4s ease;
+    }
+
+    .qr-container .qr-code {
+      opacity: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .qr-container:hover {
+      width: 160px;
+      height: 160px;
+      border: 2px solid #aaa;
+      background: white;
+    }
+
+    .qr-container:hover .qr-icon { opacity: 0; }
+    .qr-container:hover .qr-code { opacity: 1; }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Lado esquerdo -->
+    <div class="left">
+      <div class="image-container">
+        <div class="glow-ball"></div>
+        <div class="product-img">
+          <img src="imagens/chamariz.png" alt="Imagem do produto">
+        </div>
+      </div>
+      <p style="font-size: 10px; color: #ffffff;">
+        Estúdio Rumpel papelaria personalizada
+      </p>
+      <p class="descricao">
+        🎉Dia do Cliente Nota 10 chegou!🎉 E quem é 10... merece DESCONTO!💥 Só hoje, quem chegou até aqui vai garantir condições especiais!
+      </p>
+      <a href="https://chat.whatsapp.com/KGyxOggZpQJ9Rm3zYS6le0?mode=ems_qr_t" target="_blank" class="whatsapp-btn">
+        Entre no grupo
+      </a>
+    </div>
+
+    <!-- Benefícios -->
+    <div class="right">
+      <div class="beneficio">
+        <div class="beneficio-number">1</div>
+        <div class="beneficio-content">
+          <h3>BRINDES EXCLUSIVOS</h3>
+          <p>Ganhe presentes únicos de papelaria que só quem estiver no grupo irá acessar</p>
+        </div>
+      </div>
+      <div class="beneficio">
+        <div class="beneficio-number">2</div>
+        <div class="beneficio-content">
+          <h3>SUPER DESCONTOS</h3>
+          <p>Produtos de papelaria com cortes de preços que você nunca viu antes</p>
+        </div>
+      </div>
+      <div class="beneficio">
+        <div class="beneficio-number">3</div>
+        <div class="beneficio-content">
+          <h3>OFERTAS INÉDITAS</h3>
+          <p>Somente no dia 10/10 para os participantes do grupo</p>
+        </div>
+      </div>
+      <div class="beneficio">
+        <div class="beneficio-number">4</div>
+        <div class="beneficio-content">
+          <h3>ENVIAMOS PARA TODO O BRASIL</h3>
+          <p></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seção inferior -->
+  <section class="bottom-section">
+    <div class="bottom-grid">
+      <div class="bottom-block"><img src="imagens/Agenda borboleta.jpeg" alt="" class="focus-center"></div>
+      <div class="bottom-block"><img src="imagens/Agenda com marca pagina.jpeg" alt="" class="focus-center"></div>
+      <div class="bottom-block"><img src="imagens/Agenda preta.jpeg" alt="" class="focus-top"></div>
+      <div class="bottom-block"><img src="imagens/Caixinha.jpeg" alt="" class="focus-top"></div>
+      <div class="bottom-block"><img src="imagens/Kit.jpeg" alt="" class="focus-center"></div>
+      <div class="bottom-block"><img src="imagens/Planner HP.jpeg" alt="" class="focus-center"></div>
+    </div>
+    <a href="https://chat.whatsapp.com/KGyxOggZpQJ9Rm3zYS6le0?mode=ems_qr_t" target="_blank" class="whatsapp-btn">
+      Entre no grupo
+    </a>
+  </section>
+
+  <!-- QR Code -->
+  <div class="qr-container">
+    <img src="imagens/ícone.jpeg" alt="Ícone" class="qr-icon">
+    <img src="imagens/qrcode.png" alt="QR Code" class="qr-code">
+  </div>
+
+</body>
+</html>
